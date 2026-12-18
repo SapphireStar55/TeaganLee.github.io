@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teagan Lee | Aerospace Engineering Portfolio</title>
+  <meta name="description" content="Portfolio of Teagan Lee, aerospace engineering student at Embry-Riddle: projects, experience, and skills.">
+  <link rel="stylesheet" href="portfolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="index.html">Teagan Lee</a>
+      <nav class="nav" aria-label="Main">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#current">Current Projects</a>
+        <a href="#past">Past Projects</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <h1>I design, build, and test rockets.</h1>
+          <p class="hero-lede">Astronautical engineering student at Embry-Riddle. I work on rocket hardware from LOX/methane injectors and TVC actuators to a nuclear thermal rocket test stand, and I research mission and orbit design at the Center for Space Nuclear Research.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#current">View Projects</a>
+            <a class="btn" href="#contact">Contact Me</a>
+          </div>
+          <div class="dim" aria-hidden="true"><span>B.S. Aerospace Engineering, 2027</span></div>
+        </div>
+
+        <aside class="spec" aria-label="Summary">
+          <div class="spec-title">SPEC SHEET</div>
+          <dl>
+            <div class="spec-row"><dt>Degree</dt><dd>B.S. Aerospace Engineering</dd></div>
+            <div class="spec-row"><dt>Focus</dt><dd>Astronautical Engineering</dd></div>
+            <div class="spec-row"><dt>School</dt><dd>Embry-Riddle, Prescott AZ</dd></div>
+            <div class="spec-row"><dt>Software</dt><dd>SolidWorks, CATIA, ANSYS, MATLAB, Simulink, Python, C/C++</dd></div>
+            <div class="spec-row"><dt>Hardware</dt><dd>Pressure vessels, test stands, injectors, TVC actuators, instrumentation and DAQ, 3D printing</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="current">
+      <div class="container">
+        <div class="section-head"><span class="zone" aria-hidden="true">A</span><h2>Current Projects</h2></div>
+        <div class="bom">
+          <div class="bom-head bom-head-thumb" aria-hidden="true"><span>Photo</span><span>Project</span><span>Area</span><span>Dates</span></div>
+          <ul class="project-list">
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/dokime.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/dokime_capstone.html">Dokimé Liquid Propulsion Capstone</a></h3>
+                <p><strong>Summary.</strong> Senior capstone on failure analysis and optimization of a liquid propulsion system. The team fabricates, tests, troubleshoots, and redesigns the engine and pressurant system at the subsystem level, with experiments built around the root causes of earlier failures.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Designed a water flow test stand that measured discharge coefficient and ran pressure sweeps</li><li>Analyzed the test stand data</li><li>Simulated how throat erosion affects engine performance</li><li>Modeled alternative pintle tips in CAD and analyzed them in ANSYS Fluent</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Capstone</li><li class="tag">Water flow testing</li><li class="tag">Discharge coefficient</li><li class="tag">ANSYS Fluent</li><li class="tag">Throat erosion</li><li class="tag">Pintle injector</li></ul>
+              <span class="project-year">Aug 2026–Current</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/rdl.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Spaceshot TVC Analysis</h3>
+                <p><strong>Summary.</strong> Thrust vector control actuator analysis for Spaceshot, a rocket designed to reach space. It builds on the data from the TVC actuator and throttling work.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Ran FEA of the actuator</li><li>Identified the actuator's failure points</li><li>Helped determine which actuators the vehicle required</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">TVC</li><li class="tag">FEA</li><li class="tag">Actuators</li></ul>
+              <span class="project-year">Nov 2025–Current</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/loxmethane.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/cad_injectors.html">LOX/Methane Engine and Injector Design</a></h3>
+                <p><strong>Summary.</strong> Design of a 1,500 lbf LOX/methane engine (300 psi chamber, O/F 3.6) with an impinging pentad injector, a pintle alternative, and a matching chamber, all driven by parametric CAD and dimensioning code.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Did the CAD: a parametric model with a 20-element pentad in two rings, 32 film cooling orifices, and swept manifolds with self-draining floors, made as machinable plates, plus the pintle alternative modeled in CadQuery</li><li>Did the sizing: injector, nozzle, contraction ratio, regenerative cooling, and film cooling, with NASA CEA for the pintle</li><li>Wrote the design software in MATLAB and Python that drives the CAD, so a design change regenerates the geometry</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">SolidWorks</li><li class="tag">CadQuery</li><li class="tag">MATLAB</li><li class="tag">Python</li><li class="tag">Propulsion</li></ul>
+              <span class="project-year">May 2025–Current</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/cntr.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/galinstan_test_stand.html">CNTR Test Stand (Galinstan Pressure Vessel)</a></h3>
+                <p><strong>Summary.</strong> NASA/ERAU research on the Centrifugal Nuclear Thermal Rocket, a nuclear thermal engine concept built around rotating fuel elements. The experiment pressurizes a vessel to find the pressure differential needed to prevent backflow, by examining how nitrogen passes through liquid Galinstan via a porous SiC plate.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Revived the project and built the team</li><li>Designed the test stand and sized the vessel with ANSYS Mechanical FEA</li><li>Built a MATLAB toolchain with physics corrections (Klinkenberg, Forchheimer, Fritz correlation, hydrostatic head) and validated the property inputs against published literature</li><li>Flagged a liquid metal embrittlement risk for 316L stainless steel in contact with gallium alloys</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Pressure vessel</li><li class="tag">FEA</li><li class="tag">ANSYS</li><li class="tag">MATLAB</li><li class="tag">Nuclear thermal</li></ul>
+              <span class="project-year">Mar 2025–Current</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section" id="past">
+      <div class="container">
+        <div class="section-head"><span class="zone" aria-hidden="true">B</span><h2>Past Projects</h2></div>
+        <div class="bom">
+          <div class="bom-head bom-head-thumb" aria-hidden="true"><span>Photo</span><span>Project</span><span>Area</span><span>Dates</span></div>
+          <ul class="project-list">
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/attitude.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/attitude_dynamics.html">Satellite Attitude Dynamics Simulation</a></h3>
+                <p><strong>Summary.</strong> Class team project building satellite attitude dynamics code in Simulink. The model includes gravity gradient torque and LQR control, with a 3D visualization of the spacecraft orbiting over Earth. Results were within 1% accuracy.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Wrote the Simulink code for the LQR controller</li><li>Set it up to point the satellite at chosen targets on Earth</li><li>Built the PID controller</li><li>Built the animation of the spacecraft orbiting over Earth</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Simulink</li><li class="tag">Attitude dynamics</li><li class="tag">Gravity gradient torque</li><li class="tag">LQR</li><li class="tag">PID</li><li class="tag">Team project</li></ul>
+              <span class="project-year">Aug–Dec 2026</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/arduino.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/arduino_car.html">Automated Driving Microcontroller</a></h3>
+                <p><strong>Summary.</strong> Class team project in which an Arduino-based car, controlled over WiFi, drives and avoids collisions.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Implemented the PID control for the Arduino car</li><li>Implemented the WiFi control</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Arduino</li><li class="tag">C/C++</li><li class="tag">WiFi</li><li class="tag">Team project</li></ul>
+              <span class="project-year">Jan–May 2026</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/mars.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/mars_station.html">Mars Orbital Station</a></h3>
+                <p><strong>Summary.</strong> Design of the METIS orbital base camp for Mars, including a D-He3 fusion power system, radiation shielding, and companion satellites.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Recovered lost MATLAB code for LiH and tungsten radiation shielding, then expanded it</li><li>Designed the D-He3 fusion power system (0-D plasma power balance) with shielding derived from its neutron source terms, plus a Monte Carlo transport code</li><li>Ran a fusion versus solar power trade study</li><li>Drew the dimensioned spacecraft configuration and designed the companion satellites and their orbits</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">MATLAB</li><li class="tag">Radiation shielding</li><li class="tag">Orbit design</li></ul>
+              <span class="project-year">Jan–May 2026</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/gasgen.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/gas_generator.html">Kerosene/LOX Gas Generator</a></h3>
+                <p><strong>Summary.</strong> A kerosene and liquid oxygen gas generator, roughly 300 HP and the size of a soda can, that burns the engine's propellants to power a turbopump turbine. Requirements came from a preliminary turbopump design for Janus R, a 3,000 lbf kerosene/LOX engine designed by ERAU students. The generator was built but not tested.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Contributed CAD and calculations</li><li>Helped manage the project</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">SolidWorks</li><li class="tag">Turbopump</li><li class="tag">Gas generator</li><li class="tag">Project management</li></ul>
+              <span class="project-year">Jan–May 2026</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/vibration.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Experimental Space Systems: Vibration Analysis and Deployable Structures</h3>
+                <p><strong>Summary.</strong> Class project in Experimental Space Systems on vibration analysis and testing for rockets and deployable spacecraft assets.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Ran the FEA of vibration failure</li><li>Simulated structural vibrations in CATIA and ANSYS</li><li>Ran shaker table tests on a 3D-printed model rocket and analyzed the data</li><li>Worked on traditional deployable antenna design and evaluated the design trade-offs</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">CATIA</li><li class="tag">ANSYS</li><li class="tag">Shaker table testing</li><li class="tag">Vibration analysis</li><li class="tag">Class project</li></ul>
+              <span class="project-year">Jan–May 2026</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/tvc.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3><a href="projects/tvc_actuator.html">TVC Actuator and Throttling Design</a></h3>
+                <p><strong>Summary.</strong> Thrust vector control and throttling design for a 750 lbf rocket engine, done as club work. The actuator design was built as a 3D-printed dual-axis testbed, and a professor took interest and published a controls paper on it as the work neared completion.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Designed and simulated the throttling and the actuator requirements in MATLAB and ANSYS</li><li>Helped with PD control on the testbed from August to December 2025</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">TVC</li><li class="tag">Actuator design</li><li class="tag">Throttling</li><li class="tag">MATLAB</li><li class="tag">ANSYS</li></ul>
+              <span class="project-year">Jan–May 2025</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/muon.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Molten Uranium Levitation Test Apparatus</h3>
+                <p><strong>Summary.</strong> NASA MSFC, ERAU and CSNR paper proposing an electrostatic levitation (ESL) chamber to measure the thermal conductivity, resistivity, viscosity, and surface tension of molten U-238 from 2,100 K to 5,000 K, properties that have never been measured at those temperatures and are needed to optimize the CNTR design. The concept is a double-walled 304 stainless steel chamber rated to 5 MPa with an argon atmosphere.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Contributed FEA, calculations, and data analysis</li><li>Helped with the CAD model and design of the chamber in SolidWorks, and with sizing the electrodes, UV lamp and CO2 pulse laser by hand calculation</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Electrostatic levitation</li><li class="tag">SolidWorks</li><li class="tag">Pressure vessel</li><li class="tag">Nuclear thermal</li></ul>
+              <span class="project-year">Jan–Dec 2024</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/erau.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Muon Decay and Michel Test Stand</h3>
+                <p><strong>Summary.</strong> Muon decay experiment built around a photocathode-based detector with DAQ systems and an oscilloscope, measuring the voltage of the Michel electron to test whether it indicated dark matter.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Maintained the test stand</li><li>Wrote the Python (pandas) data analysis that checked whether the mean peak voltage was correct</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Python</li><li class="tag">pandas</li><li class="tag">DAQ</li><li class="tag">Oscilloscope</li><li class="tag">Test stand</li></ul>
+              <span class="project-year">Jan–May 2024</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/rdl.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Solid Propellant Mixing and Analysis</h3>
+                <p><strong>Summary.</strong> Hands-on solid propellant project covering mixing and thrust analysis.</p>
+                <p class="resp-label"><strong>Responsibilities</strong></p>
+                <ul class="resp"><li>Mixed the solid propellant</li><li>Analyzed its thrust</li></ul>
+              </div>
+              <ul class="tags"><li class="tag">Solid propellant</li><li class="tag">Thrust analysis</li></ul>
+              <span class="project-year">Jan–May 2024</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="container">
+        <div class="section-head"><span class="zone" aria-hidden="true">C</span><h2>Work</h2></div>
+        <div class="bom">
+          <div class="bom-head bom-head-thumb" aria-hidden="true"><span>Photo</span><span>Position</span><span>Focus</span><span>Dates</span></div>
+          <ul class="project-list">
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/csnr.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Center for Space Nuclear Research</h3>
+                <p>Full-time orbit design and mission analysis. Optimized an orbit to reduce time of flight (TOF) by 8%, organized and led two other mission designs, and performed calculations for electrolysis optimization.</p>
+              </div>
+              <ul class="tags"><li class="tag">Orbit design</li><li class="tag">Trajectory optimization</li><li class="tag">Mission design</li><li class="tag">Electrolysis</li></ul>
+              <span class="project-year">Oct 2025–Current</span>
+            </li>
+            <li class="project-row static has-thumb">
+              <div class="thumb"><img src="images/thumbs/rdl.jpg" alt="" loading="lazy"></div>
+              <div>
+                <h3>Lab Safety Monitor</h3>
+                <p>Lab Monitor for a collegiate rocket engine development organization, overseeing safety compliance for energetic materials across a facility of more than 100 people. Hands-on with cryogenic test cell operations during LOX/methane and LOX/ethanol engine development.</p>
+              </div>
+              <ul class="tags"><li class="tag">Safety compliance</li><li class="tag">Energetic materials</li></ul>
+              <span class="project-year">Sep 2025–Current</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container two-col">
+        <div>
+          <div class="section-head"><span class="zone" aria-hidden="true">D</span><h2>Skills</h2></div>
+          <div class="skill-group">
+            <h3>Design</h3>
+            <ul class="skills" aria-label="Design skills">
+              <li class="tag">SolidWorks</li><li class="tag">CATIA</li><li class="tag">CadQuery</li><li class="tag">Parametric CAD</li><li class="tag">Injector design</li><li class="tag">Pressure vessel design</li><li class="tag">3D printing</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Propulsion</h3>
+            <ul class="skills" aria-label="Propulsion skills">
+              <li class="tag">LOX/methane and LOX/ethanol engines</li><li class="tag">Injector and nozzle sizing</li><li class="tag">Regenerative and film cooling</li><li class="tag">Gas generator and turbopump design</li><li class="tag">RPA</li><li class="tag">NASA CEA</li><li class="tag">Hot-fire data analysis</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Nuclear</h3>
+            <ul class="skills" aria-label="Nuclear skills">
+              <li class="tag">Nuclear thermal propulsion</li><li class="tag">Radiation shielding</li><li class="tag">Fusion power balance</li><li class="tag">Monte Carlo transport</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Simulation and analysis</h3>
+            <ul class="skills" aria-label="Simulation and analysis skills">
+              <li class="tag">ANSYS Mechanical (FEA)</li><li class="tag">ANSYS Fluent (CFD)</li><li class="tag">Thermal and vibration analysis</li><li class="tag">Throat erosion modeling</li><li class="tag">Orbit optimization</li><li class="tag">Attitude dynamics and LQR</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Testing and safety</h3>
+            <ul class="skills" aria-label="Testing and safety skills">
+              <li class="tag">Test stand design and operation</li><li class="tag">Cryogenic test cell operations</li><li class="tag">Shaker table and water flow testing</li><li class="tag">Instrumentation and DAQ</li><li class="tag">Failure analysis</li><li class="tag">Lab safety compliance</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Programming and tools</h3>
+            <ul class="skills" aria-label="Programming and tools skills">
+              <li class="tag">MATLAB</li><li class="tag">Simulink</li><li class="tag">Python</li><li class="tag">C / C++</li><li class="tag">Git / GitHub</li><li class="tag">Linux</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Basic skills</h3>
+            <ul class="skills" aria-label="Basic skills skills">
+              <li class="tag">Microsoft Office</li><li class="tag">Technical drawing</li><li class="tag">Data analysis</li><li class="tag">Technical writing</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Communicative skills</h3>
+            <ul class="skills" aria-label="Communicative skills skills">
+              <li class="tag">Team leadership</li><li class="tag">Mentoring and teaching</li><li class="tag">Design reviews</li><li class="tag">Technical documentation</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head"><span class="zone" aria-hidden="true">E</span><h2>Education</h2></div>
+          <article class="entry">
+            <div>
+              <h3>B.S. Aerospace Engineering</h3>
+              <div class="entry-meta">Embry-Riddle Aeronautical University, Prescott, AZ</div>
+              <p style="margin:0.5rem 0 0">Concentration: Astronautical Engineering</p>
+            </div>
+            <div class="entry-dates">2027</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head"><span class="zone" aria-hidden="true">F</span><h2>Contact</h2></div>
+        <p>Email is the fastest way to reach me. I'm based in Prescott, Arizona.</p>
+        <a class="contact-mail" href="mailto:tcretulee@gmail.com">tcretulee@gmail.com</a>
+        <ul class="social">
+          <li>
+            <a class="btn social-btn" href="https://github.com/SapphireStar55" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a class="btn social-btn" href="https://www.linkedin.com/in/teaganl5/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854V1.146zm4.943 12.248V6.169H2.542v7.225h2.401zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248-.822 0-1.359.54-1.359 1.248 0 .694.521 1.248 1.327 1.248h.016zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225h2.4z"/></svg>
+              LinkedIn
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="title-block">
+        <div><small>Drawn by</small><span>Teagan Lee</span></div>
+        <div><small>Sheet</small><span>1 of 1</span></div>
+        <div><small>Revision</small><span>A</span></div>
+        <div><small>Year</small><span>2026</span></div>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+  const links = [...document.querySelectorAll('.nav a')];
+  const ids = ['home', 'current', 'past', 'work', 'skills', 'contact'];
+
+  // which nav link belongs to which section (Home points at index.html, the rest at #id)
+  const linkFor = id => links.find(a =>
+    a.getAttribute('href') === (id === 'home' ? 'index.html' : '#' + id));
+
+  function setActive(id) {
+    links.forEach(a => a.removeAttribute('aria-current'));
+    linkFor(id)?.setAttribute('aria-current', 'location');
+  }
+
+  // a section counts as "current" while it crosses a thin band near the middle of the screen
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) setActive(e.target.id); });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+
+  ids.forEach(id => io.observe(document.getElementById(id)));
+
+  // the contact section is short, so it may never reach the band: force it at the bottom
+  addEventListener('scroll', () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) setActive('contact');
+  }, { passive: true });
+</script>
+
+</body>
+</html>
