@@ -1,0 +1,595 @@
+<!doctype html><html lang="en"><head><script>if (self !== top) document.documentElement.classList.add('embed');</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Galinstan He Backwash Vessel</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{--bg:#f3f4f5;--panel:#ffffff;--fg:#1c2226;--muted:#5d6970;--line:#d3d9dc;--accent:#b5542a;--ground:#e6e9ea;--he:#4a7cb5;--gal:#8fa3b0;--sic:#c8a96e}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181a;--panel:#1d2326;--fg:#e8ecee;--muted:#98a4aa;--line:#2f383c;--accent:#e08a5c;--ground:#101315;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14181a;--panel:#1d2326;--fg:#e8ecee;--muted:#98a4aa;--line:#2f383c;--accent:#e08a5c;--ground:#101315;color-scheme:dark}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;margin:0}
+h1{font-size:1.05rem;margin:0;font-weight:600}
+.sub{color:var(--muted);font-size:.8rem;margin:0}
+#stage{position:relative;flex:1;min-height:320px;background:var(--ground);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#msg{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.85rem;text-align:center;padding:16px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.8rem}
+.bar label{display:flex;align-items:center;gap:8px;min-width:0}
+.sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex-shrink:0}
+input[type=range]{width:min(140px,36vw);accent-color:var(--accent)}
+button,select{font:inherit;background:transparent;color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:5px 10px;cursor:pointer}
+button:hover,button:focus-visible,select:focus-visible{border-color:var(--accent);outline:none}
+button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+#msg[hidden]{display:none}
+/* when shown inside the portfolio: hide the heading, use the site palette */
+html.embed h1, html.embed .sub{display:none}
+html.embed body{padding:0;gap:0;background:var(--surface-site)}
+html.embed{--surface-site:#ffffff;--bg:#ffffff;--panel:#ffffff;--fg:#0f1f33;--muted:#4d5f73;--line:#9fb3c8;--accent:#e8501a;--ground:#e3e9ec}
+html.embed #stage{border:0;border-radius:0;border-bottom:1px solid var(--line)}
+html.embed .bar{border:0;border-radius:0;font-family:ui-monospace,"IBM Plex Mono",SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem}
+html.embed button,html.embed select{border-radius:2px}
+@media (prefers-color-scheme:dark){html.embed:not([data-theme="light"]){--surface-site:#113562;--bg:#113562;--panel:#113562;--fg:#e8f1fb;--muted:#9db7d3;--line:#3d6592;--accent:#ff8a4c;--ground:#0a2342}}
+html.embed button.active{color:#fff}
+</style>
+
+<h1>Galinstan He backwash test vessel</h1>
+<p class="sub">Vessel body, SiC porous plate, He plenum and Galinstan zone. Drag to orbit · scroll to zoom · shift-drag to pan.</p>
+<div id="stage"><canvas id="c"></canvas><div id="msg">Loading…</div></div>
+
+<div class="bar" id="bar">
+  <label><span class="sw" style="background:#3a6090"></span> He plenum
+    <input type="checkbox" id="chkHe" checked></label>
+  <label><span class="sw" style="background:#c8a96e"></span> SiC plate
+    <input type="checkbox" id="chkSic" checked></label>
+  <label><span class="sw" style="background:#607a8a"></span> Galinstan
+    <input type="checkbox" id="chkGal" checked></label>
+  <label for="ex">Explode <input id="ex" type="range" min="0" max="80" value="0"></label>
+  <label for="cut">Cut <input id="cut" type="range" min="-1" max="1" step="0.01" value="1"></label>
+  <button id="bFlow">Flow</button>
+  <button id="bFea" title="Illustrative colour map, not FEA output">Stress (illustrative)</button>
+  <button id="v1">Side</button>
+  <button id="v2">Section</button>
+  <button id="spin" aria-pressed="false">Rotate</button>
+</div>
+
+<script src="three.min.js"></script>
+<script>
+// ── scene setup ──────────────────────────────────────────────────────────────
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled = true;
+renderer.localClippingEnabled = true;
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 2000);
+camera.position.set(220, 80, 180);
+
+// clip plane (section cut)
+const clipPlane = new THREE.Plane(new THREE.Vector3(-1,0,0), 0);
+let cutVal = 1; // 1 = off, -1 = cut all
+
+// ── lighting ─────────────────────────────────────────────────────────────────
+scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+const sun = new THREE.DirectionalLight(0xfff8f0, 1.1);
+sun.position.set(200, 350, 200);
+sun.castShadow = true;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0xd0e8ff, 0.4);
+fill.position.set(-150, 50, -100);
+scene.add(fill);
+const rim = new THREE.DirectionalLight(0xffffff, 0.25);
+rim.position.set(0, -200, 100);
+scene.add(rim);
+
+// ── OrbitControls (manual, no import needed) ─────────────────────────────────
+let isOrbit=false, isPan=false;
+let startX=0, startY=0;
+let theta=Math.atan2(220,180)*180/Math.PI, phi=72;
+let radius=360, target=new THREE.Vector3(0,0,0);
+
+function updateCam(){
+  const th=theta*Math.PI/180, ph=phi*Math.PI/180;
+  camera.position.set(
+    target.x + radius*Math.sin(ph)*Math.sin(th),
+    target.y + radius*Math.cos(ph),
+    target.z + radius*Math.sin(ph)*Math.cos(th)
+  );
+  camera.lookAt(target);
+}
+updateCam();
+
+canvas.addEventListener('mousedown',e=>{
+  if(e.shiftKey){isPan=true;}else{isOrbit=true;}
+  startX=e.clientX; startY=e.clientY;
+});
+window.addEventListener('mousemove',e=>{
+  if(!isOrbit&&!isPan)return;
+  const dx=e.clientX-startX, dy=e.clientY-startY;
+  startX=e.clientX; startY=e.clientY;
+  if(isOrbit){theta-=dx*0.4; phi=Math.max(5,Math.min(175,phi-dy*0.4)); updateCam();}
+  if(isPan){
+    const right=new THREE.Vector3().crossVectors(camera.getWorldDirection(new THREE.Vector3()),camera.up).normalize();
+    const up=new THREE.Vector3(0,1,0);
+    target.addScaledVector(right,-dx*0.25);
+    target.addScaledVector(up,dy*0.25);
+    updateCam();
+  }
+});
+window.addEventListener('mouseup',()=>{isOrbit=false;isPan=false;});
+canvas.addEventListener('wheel',e=>{
+  radius=Math.max(80,Math.min(900,radius+e.deltaY*0.4));
+  updateCam(); e.preventDefault();
+},{passive:false});
+
+// touch
+let touches=null;
+canvas.addEventListener('touchstart',e=>{
+  if(e.touches.length===1){isOrbit=true;startX=e.touches[0].clientX;startY=e.touches[0].clientY;}
+  else{touches=e.touches;}
+  e.preventDefault();
+},{passive:false});
+canvas.addEventListener('touchmove',e=>{
+  if(e.touches.length===1&&isOrbit){
+    const dx=e.touches[0].clientX-startX, dy=e.touches[0].clientY-startY;
+    startX=e.touches[0].clientX; startY=e.touches[0].clientY;
+    theta-=dx*0.4; phi=Math.max(5,Math.min(175,phi-dy*0.4)); updateCam();
+  } else if(e.touches.length===2&&touches){
+    const d0=Math.hypot(touches[0].clientX-touches[1].clientX,touches[0].clientY-touches[1].clientY);
+    const d1=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    radius=Math.max(80,Math.min(900,radius-(d1-d0)*0.8));
+    touches=e.touches; updateCam();
+  }
+  e.preventDefault();
+},{passive:false});
+canvas.addEventListener('touchend',()=>{isOrbit=false;touches=null;},{passive:false});
+
+// ── geometry helpers ──────────────────────────────────────────────────────────
+function cyl(rTop, rBot, h, segs, mat, x=0, y=0, z=0, ly=0){
+  const g=new THREE.CylinderGeometry(rTop,rBot,h,segs,1,false);
+  const m=new THREE.Mesh(g,mat);
+  m.position.set(x,y+h/2+ly,z);
+  m.castShadow=true; m.receiveShadow=true;
+  return m;
+}
+function ring(rInner,rOuter,h,segs,mat,ly=0){
+  // lathe profile for washer
+  const pts=[new THREE.Vector2(rInner,0),new THREE.Vector2(rOuter,0),new THREE.Vector2(rOuter,h),new THREE.Vector2(rInner,h)];
+  // use cylinder difference via two cylinders — simpler: use CylinderGeometry with inner radius via lathe
+  const shape=new THREE.Shape();
+  shape.absarc(0,0,rOuter,0,Math.PI*2,false);
+  const hole=new THREE.Path();
+  hole.absarc(0,0,rInner,0,Math.PI*2,true);
+  shape.holes.push(hole);
+  const g=new THREE.ExtrudeGeometry(shape,{depth:h,bevelEnabled:false,steps:1});
+  const m=new THREE.Mesh(g,mat);
+  m.rotation.x=-Math.PI/2;
+  m.position.y=ly;
+  m.castShadow=true;
+  return m;
+}
+
+// ── CSS vars for theme ────────────────────────────────────────────────────────
+function cssVar(name){return getComputedStyle(document.documentElement).getPropertyValue(name).trim();}
+function groundColor(){
+  const g=cssVar('--ground');
+  return new THREE.Color(g||'#e6e9ea');
+}
+
+// ── materials ─────────────────────────────────────────────────────────────────
+const vesselMat = new THREE.MeshStandardMaterial({
+  color:0xa8b4bc, metalness:0.75, roughness:0.25,
+  side:THREE.DoubleSide, clippingPlanes:[clipPlane]
+});
+const lidMat = new THREE.MeshStandardMaterial({
+  color:0x9eaab2, metalness:0.75, roughness:0.3,
+  side:THREE.DoubleSide, clippingPlanes:[clipPlane]
+});
+const sicMat = new THREE.MeshStandardMaterial({
+  color:0xc8a96e, metalness:0.1, roughness:0.75,
+  clippingPlanes:[clipPlane]
+});
+const sicDarkMat = new THREE.MeshStandardMaterial({
+  color:0x3a2a10, metalness:0.05, roughness:0.9,
+  clippingPlanes:[clipPlane]
+});
+const heMat = new THREE.MeshStandardMaterial({
+  color:0x3a6090, transparent:true, opacity:0.28, metalness:0,roughness:1,
+  side:THREE.DoubleSide, clippingPlanes:[clipPlane], depthWrite:false
+});
+const galMat = new THREE.MeshStandardMaterial({
+  color:0x607a8a, transparent:true, opacity:0.45, metalness:0.5, roughness:0.1,
+  side:THREE.DoubleSide, clippingPlanes:[clipPlane], depthWrite:false
+});
+const ptMat = new THREE.MeshStandardMaterial({color:0xcc3333, metalness:0.6, roughness:0.3, clippingPlanes:[clipPlane]});
+const tcMat = new THREE.MeshStandardMaterial({color:0xe07020, metalness:0.5, roughness:0.35, clippingPlanes:[clipPlane]});
+const inletMat = new THREE.MeshStandardMaterial({color:0x607090, metalness:0.7, roughness:0.25, clippingPlanes:[clipPlane]});
+const oringMat = new THREE.MeshStandardMaterial({color:0x1a1a1a, roughness:0.9, clippingPlanes:[clipPlane]});
+const particleMat = new THREE.MeshStandardMaterial({color:0x88ccff, transparent:true, opacity:0.85, roughness:0.6});
+// SiC mounting hardware materials
+const graphiteMat = new THREE.MeshStandardMaterial({color:0x2a2a2a, metalness:0.0, roughness:0.95, clippingPlanes:[clipPlane]}); // graphite compliance gasket
+const retainerMat = new THREE.MeshStandardMaterial({color:0x7a8a8e, metalness:0.8, roughness:0.3, clippingPlanes:[clipPlane]}); // SS threaded retaining ring
+const shoulderMat = vesselMat; // machined into vessel wall — same material
+
+// ── VESSEL GEOMETRY (all dims in mm, Y=0 at vessel bottom) ───────────────────
+// Vessel: OD=76mm, wall=6mm, height=165mm (body) + flange sections
+// He plenum: Z=0–70, bore ID=64mm
+// SiC seat: Z=70–90 (plate thickness 20mm), OD fits bore
+// Galinstan zone: Z=90–145
+// Flange top: Z=145–165
+// Lid: 12mm thick, OD=90mm with bolt holes implied
+
+const groups = {vessel:[], sic:[], he:[], gal:[], sensors:[], ports:[]};
+
+// ── Main vessel body (thick-wall cylinder) ────────────────────────────────────
+// Use lathe geometry for realistic vessel cross-section
+(function buildVessel(){
+  // Outer profile: straight cylinder with flange at top and bottom
+  const OD=38, ID=32; // radii (half dims in mm: OD 76mm, ID 64mm)
+  const H=165;
+
+  // Bottom flange (Z=0–15)
+  const botFlange = cyl(42,42,15,48,vesselMat, 0,-H/2,0, 0);
+  botFlange.name='vessel'; scene.add(botFlange); groups.vessel.push(botFlange);
+
+  // Main body — split at shoulder (Z=68 from bottom, world Y=-H/2+68=-14.5)
+  // Below shoulder: full bore ID=32
+  const bodyLo = ring(ID,OD, 68, 48, vesselMat);
+  bodyLo.position.y = -H/2;
+  bodyLo.name='vessel'; scene.add(bodyLo); groups.vessel.push(bodyLo);
+
+  // Internal shoulder annular face — step from ID=32 down to ID=28 (3.5mm ledge each side)
+  const SHOULDER_Y = -H/2+68;
+  const ID_NARROW = 28; // narrower bore above shoulder
+  const shoulder = ring(ID_NARROW,ID, 4, 48, vesselMat);
+  shoulder.position.y = SHOULDER_Y;
+  shoulder.name='vessel'; scene.add(shoulder); groups.vessel.push(shoulder);
+
+  // Above shoulder: narrower bore ID=28 (SiC sits on ledge, clearance for thermal expansion)
+  const bodyHi = ring(ID_NARROW,OD, H-68-4, 48, vesselMat);
+  bodyHi.position.y = SHOULDER_Y+4;
+  bodyHi.name='vessel'; scene.add(bodyHi); groups.vessel.push(bodyHi);
+
+  // Top flange transition (Z=145–165) — wider
+  const topTrans = ring(ID,45, 20, 48, vesselMat);
+  topTrans.position.y = H/2-20;
+  topTrans.name='vessel'; scene.add(topTrans); groups.vessel.push(topTrans);
+
+  // Bottom end cap
+  const botCap = new THREE.Mesh(new THREE.CircleGeometry(ID,48), vesselMat);
+  botCap.rotation.x=-Math.PI/2; botCap.position.y=-H/2;
+  botCap.name='vessel'; scene.add(botCap); groups.vessel.push(botCap);
+
+  // Bottom flange cap (true flange plate)
+  const bfc = ring(0,42,8,48,vesselMat);
+  bfc.position.y=-H/2-8; bfc.name='vessel'; scene.add(bfc); groups.vessel.push(bfc);
+  const bfcCap=new THREE.Mesh(new THREE.CircleGeometry(42,48),vesselMat);
+  bfcCap.rotation.x=-Math.PI/2; bfcCap.position.y=-H/2-8;
+  bfcCap.name='vessel'; scene.add(bfcCap); groups.vessel.push(bfcCap);
+
+  // Gas inlet port at bottom (radial, at He plenum level Z=35 → Y=-165/2+35=-47.5)
+  const inletY = -H/2+35;
+  const inlet = cyl(5,5,28,16,inletMat, 0,inletY,0, 0);
+  inlet.rotation.z=Math.PI/2; inlet.position.set(53, inletY+14, 0);
+  inlet.name='vessel'; scene.add(inlet); groups.vessel.push(inlet);
+  // hex head
+  const hex1=cyl(8,8,10,6,inletMat,0,inletY,0);
+  hex1.rotation.z=Math.PI/2; hex1.position.set(70,inletY+5,0);
+  hex1.name='vessel'; scene.add(hex1); groups.vessel.push(hex1);
+})();
+
+// ── Lid ───────────────────────────────────────────────────────────────────────
+let lidGroup=[];
+(function buildLid(){
+  const H=165;
+  // Lid body
+  const lid = ring(0,45,14,48,lidMat);
+  lid.position.y=H/2; lid.name='lid'; scene.add(lid); lidGroup.push(lid);
+  groups.vessel.push(lid);
+  // Lid top cap
+  const lc=new THREE.Mesh(new THREE.CircleGeometry(45,48),lidMat);
+  lc.rotation.x=-Math.PI/2; lc.position.y=H/2+14;
+  lc.name='lid'; scene.add(lc); lidGroup.push(lc); groups.vessel.push(lc);
+  // Outlet port (axial, top center)
+  const out=cyl(6,6,30,16,inletMat,0,H/2+14,0);
+  out.name='lid'; scene.add(out); lidGroup.push(out); groups.vessel.push(out);
+  const hexOut=cyl(10,10,12,6,inletMat,0,H/2+44,0);
+  hexOut.name='lid'; scene.add(hexOut); lidGroup.push(hexOut); groups.vessel.push(hexOut);
+  // Bolt holes implied via small cylinders around flange
+  for(let i=0;i<6;i++){
+    const a=(i/6)*Math.PI*2;
+    const bh=cyl(3,3,16,8,new THREE.MeshStandardMaterial({color:0x445055,metalness:0.8,roughness:0.3,clippingPlanes:[clipPlane]}),
+      37*Math.cos(a), H/2, 37*Math.sin(a));
+    bh.name='lid'; scene.add(bh); lidGroup.push(bh); groups.vessel.push(bh);
+  }
+})();
+
+// ── SiC porous plate (seated on internal shoulder at Z=72) ───────────────────
+// Engineering: SiC rests on machined SS shoulder via graphite gasket (CTE compliance).
+// Threaded SS retaining ring above captures axially vs He pressure. ~1mm radial clearance.
+let sicGroup=[];
+(function buildSiC(){
+  // Shoulder at world Y = -165/2+68+4 = -10.5. SiC sits on top of that.
+  const SHOULDER_TOP = -165/2+68+4; // = -10.5
+  const H_gasket=2, R_sic=27.5; // SiC OD=55mm, ~1mm radial gap in ID_NARROW=28
+
+  // Graphite compliance gasket ring (between shoulder and SiC bottom)
+  // Annular: covers shoulder face, inner edge clear of pores
+  const gasket = ring(8, R_sic, H_gasket, 48, graphiteMat);
+  gasket.position.y = SHOULDER_TOP;
+  gasket.name='sic'; scene.add(gasket); sicGroup.push(gasket); groups.sic.push(gasket);
+
+  const Y0 = SHOULDER_TOP + H_gasket; // bottom of SiC plate
+  const H_sic=20;
+
+  // Main plate body
+  const plate=ring(0,R_sic,H_sic,48,sicMat);
+  plate.position.y=Y0; plate.name='sic'; scene.add(plate); sicGroup.push(plate); groups.sic.push(plate);
+
+  // Threaded SS retaining ring above SiC (captures axially, threads into bore)
+  const retainerY = Y0+H_sic;
+  const retainer = ring(R_sic-2, 28, 8, 48, retainerMat);
+  retainer.position.y = retainerY;
+  retainer.name='sic'; scene.add(retainer); sicGroup.push(retainer); groups.sic.push(retainer);
+  // Retainer top cap to close ring
+  const retCap = new THREE.Mesh(new THREE.RingGeometry(R_sic-2, 28, 48), retainerMat);
+  retCap.rotation.x=-Math.PI/2; retCap.position.y=retainerY+8;
+  retCap.name='sic'; scene.add(retCap); sicGroup.push(retCap); groups.sic.push(retCap);
+
+  // O-ring groove on SiC OD (seals against bore wall above shoulder)
+  const og=cyl(R_sic+0.5,R_sic+0.5,2.5,32,oringMat,0,Y0+H_sic*0.65,0);
+  og.name='sic'; scene.add(og); sicGroup.push(og); groups.sic.push(og);
+
+  // Pore channels (symbolic thin dark holes across face)
+  const porePos=[];
+  for(let i=0;i<6;i++) for(let j=0;j<6;j++){
+    const x=(i-2.5)*9, z=(j-2.5)*9;
+    if(Math.sqrt(x*x+z*z)<25) porePos.push([x,z]);
+  }
+  for(const [px,pz] of porePos){
+    const pm=cyl(1.0,1.0,20,6,sicDarkMat,px,Y0,pz);
+    pm.name='sic'; scene.add(pm); sicGroup.push(pm); groups.sic.push(pm);
+  }
+  // SiC surface texture rings
+  for(let r=8;r<=28;r+=10){
+    const og2=cyl(r,r,0.5,32,oringMat,0,Y0+H_sic-0.5,0);
+    og2.name='sic'; scene.add(og2); sicGroup.push(og2); groups.sic.push(og2);
+  }
+})();
+
+// ── He plenum zone (below SiC shoulder, inside bore ID=32) ───────────────────
+let heGroup=[];
+(function buildHe(){
+  const Y0=-165/2; // vessel bottom
+  const zone=cyl(32,32,68,32,heMat,0,Y0,0); // up to shoulder at Z=68
+  zone.name='he'; scene.add(zone); heGroup.push(zone); groups.he.push(zone);
+})();
+
+// ── Galinstan zone (above SiC retainer, inside narrower bore) ─────────────────
+let galGroup=[];
+(function buildGal(){
+  // SiC top = SHOULDER_TOP+gasket+plate = -10.5+2+20 = 11.5; retainer adds 8 → 19.5
+  const Y0 = -165/2+68+4+2+20+8; // = -82.5+102 = 19.5
+  const zone=cyl(27,27,55,32,galMat,0,Y0,0); // narrower bore ID_NARROW=28
+  zone.name='gal'; scene.add(zone); galGroup.push(zone); groups.gal.push(zone);
+})();
+
+// ── Sensor ports ──────────────────────────────────────────────────────────────
+const sensorDefs=[
+  {y:-165/2+35, ang:0,       label:'PT1', mat:ptMat, r:4.5},  // He pressure
+  {y:-165/2+120,ang:Math.PI/2,label:'PT2', mat:ptMat, r:4.5},  // Gal pressure
+  {y:-165/2+35, ang:Math.PI,  label:'TC1', mat:tcMat, r:3.5},  // He temp
+  {y:-165/2+120,ang:-Math.PI/2,label:'TC2',mat:tcMat, r:3.5},  // Gal temp
+  {y:-165/2+80, ang:Math.PI/4,label:'TC3', mat:tcMat, r:3.5},  // SiC mid
+];
+for(const sd of sensorDefs){
+  const sx=50*Math.cos(sd.ang), sz=50*Math.sin(sd.ang);
+  const dx=Math.cos(sd.ang), dz=Math.sin(sd.ang);
+  // body
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(sd.r,sd.r,25,12),sd.mat);
+  body.rotation.z=Math.PI/2; body.rotation.y=sd.ang;
+  body.position.set(sx-dx*2.5+dx*12.5, sd.y, sz-dz*2.5+dz*12.5);
+  body.name='sensor'; scene.add(body); groups.sensors.push(body);
+  // hex head
+  const hex=new THREE.Mesh(new THREE.CylinderGeometry(sd.r*1.9,sd.r*1.9,10,6),sd.mat);
+  hex.rotation.z=Math.PI/2; hex.rotation.y=sd.ang;
+  hex.position.set(sx+dx*18, sd.y, sz+dz*18);
+  hex.name='sensor'; scene.add(hex); groups.sensors.push(hex);
+  // label sprite (simple plane with canvas texture)
+  const lc=document.createElement('canvas');lc.width=128;lc.height=48;
+  const lx=lc.getContext('2d');
+  lx.font='bold 28px Inter,sans-serif';
+  lx.fillStyle='#ffffff';lx.textAlign='center';lx.textBaseline='middle';
+  lx.fillText(sd.label,64,24);
+  const lt=new THREE.CanvasTexture(lc);
+  const ls=new THREE.Sprite(new THREE.SpriteMaterial({map:lt,transparent:true,depthTest:false}));
+  ls.scale.set(18,7,1);
+  ls.position.set(sx+dx*35, sd.y+8, sz+dz*35);
+  scene.add(ls); groups.sensors.push(ls);
+}
+
+// ── Flow particles (He path: bottom inlet → plenum → SiC → Galinstan → outlet) ─
+const NPARTICLES=40;
+const particles=[];
+const pGeo=new THREE.SphereGeometry(2,6,6);
+for(let i=0;i<NPARTICLES;i++){
+  const pm=new THREE.Mesh(pGeo,particleMat);
+  pm.userData.t=(i/NPARTICLES);
+  pm.userData.r=4+Math.random()*18;
+  pm.userData.ang=Math.random()*Math.PI*2;
+  pm.visible=false;
+  scene.add(pm); particles.push(pm);
+}
+let flowOn=false;
+document.getElementById('bFlow').addEventListener('click',function(){
+  flowOn=!flowOn;
+  this.classList.toggle('active',flowOn);
+});
+
+function updateParticles(dt){
+  if(!flowOn){particles.forEach(p=>p.visible=false);return;}
+  const H=165, CY=H/2;
+  particles.forEach(p=>{
+    p.visible=true;
+    p.userData.t=(p.userData.t+dt*0.25)%1;
+    const t=p.userData.t;
+    const r=p.userData.r, ang=p.userData.ang;
+    let y, rScale=1;
+    if(t<0.05){
+      // enter from side inlet (at Y=-CY+35=−47.5)
+      const frac=t/0.05;
+      y=-CY+35;
+      p.position.set((42+5*(1-frac))*Math.cos(0),y,(42+5*(1-frac))*Math.sin(0));
+      p.userData.r=Math.random()*20;
+      return;
+    } else if(t<0.40){
+      // rise through He plenum
+      const frac=(t-0.05)/0.35;
+      y=-CY+frac*68;
+    } else if(t<0.52){
+      // squeeze through SiC (narrow radius)
+      const frac=(t-0.40)/0.12;
+      y=-CY+68+frac*22;
+      rScale=0.3+0.1*Math.sin(frac*Math.PI*4);
+    } else if(t<0.90){
+      // bubble up through Galinstan
+      const frac=(t-0.52)/0.38;
+      y=-CY+90+frac*55;
+    } else {
+      // exit through top port
+      const frac=(t-0.90)/0.10;
+      y=-CY+145+frac*20;
+      p.position.set(0,y,0);
+      return;
+    }
+    p.position.set(r*rScale*Math.cos(ang),y,r*rScale*Math.sin(ang));
+  });
+}
+
+// ── FEA stress color mode ─────────────────────────────────────────────────────
+let feaOn=false;
+const origColors={};
+const feaColors={
+  vessel:[0x2255aa,0x33aa55,0xffaa00,0xff3300],
+  sic:[0x3366dd,0x44cc66,0xffcc00,0xff4400],
+};
+function stress(r,R,mode){
+  // hoop stress proxy: peaks at inner bore
+  if(mode==='vessel') return 1-Math.min(r/R,1);
+  // bending proxy for SiC: peaks at center
+  return 1-Math.min(r/14,1);
+}
+function stressColor(val){
+  const colors=[[0,0,180],[0,180,80],[255,160,0],[255,40,0]];
+  const t=val*3;
+  const i=Math.floor(t), f=t-i;
+  const c0=colors[Math.min(i,3)], c1=colors[Math.min(i+1,3)];
+  const r=c0[0]+(c1[0]-c0[0])*f;
+  const g=c0[1]+(c1[1]-c0[1])*f;
+  const b=c0[2]+(c1[2]-c0[2])*f;
+  return new THREE.Color(r/255,g/255,b/255);
+}
+document.getElementById('bFea').addEventListener('click',function(){
+  feaOn=!feaOn;
+  this.classList.toggle('active',feaOn);
+  if(feaOn){
+    // vessel wall stress
+    vesselMat.color=stressColor(0.85); vesselMat.metalness=0; vesselMat.roughness=0.5;
+    lidMat.color=stressColor(0.4);
+    sicMat.color=stressColor(0.6); sicMat.metalness=0;
+    particleMat.color.set(0xffffff);
+  } else {
+    vesselMat.color.set(0xa8b4bc); vesselMat.metalness=0.75; vesselMat.roughness=0.25;
+    lidMat.color.set(0x9eaab2); lidMat.metalness=0.75;
+    sicMat.color.set(0xc8a96e); sicMat.metalness=0.1;
+    particleMat.color.set(0x88ccff);
+  }
+});
+
+// ── Explode & cut controls ───────────────────────────────────────────────────
+const exSlider=document.getElementById('ex');
+const cutSlider=document.getElementById('cut');
+const BASE_LID_Y=165/2+14; // lid center Y at explode=0 (approximate)
+
+function applyExplode(v){
+  // move lid up, SiC plate down slightly, He/Gal zones breathe
+  const ys=v*0.8;
+  lidGroup.forEach(m=>{
+    // shift Y by explode amount
+    m.position.y = (m.userData.baseY||m.position.y);
+    if(!m.userData.baseY) m.userData.baseY=m.position.y;
+    m.position.y=m.userData.baseY+ys;
+  });
+  sicGroup.forEach(m=>{
+    if(!m.userData.baseY) m.userData.baseY=m.position.y;
+    m.position.y=m.userData.baseY-ys*0.3;
+  });
+}
+exSlider.addEventListener('input',()=>applyExplode(parseFloat(exSlider.value)));
+
+cutSlider.addEventListener('input',()=>{
+  cutVal=parseFloat(cutSlider.value);
+  // map -1..1 → clip plane constant (positive=show all, negative=cut)
+  clipPlane.constant=cutVal*60; // ±60mm
+});
+
+// ── Layer toggles ─────────────────────────────────────────────────────────────
+document.getElementById('chkHe').addEventListener('change',e=>{
+  heGroup.forEach(m=>m.visible=e.target.checked);
+});
+document.getElementById('chkSic').addEventListener('change',e=>{
+  sicGroup.forEach(m=>m.visible=e.target.checked);
+});
+document.getElementById('chkGal').addEventListener('change',e=>{
+  galGroup.forEach(m=>m.visible=e.target.checked);
+});
+
+// ── Preset views ─────────────────────────────────────────────────────────────
+document.getElementById('v1').addEventListener('click',()=>{
+  theta=90; phi=85; radius=360; target.set(0,0,0); updateCam();
+  cutSlider.value=1; cutVal=1; clipPlane.constant=1000;
+});
+document.getElementById('v2').addEventListener('click',()=>{
+  theta=90; phi=75; radius=300; target.set(0,0,0); updateCam();
+  cutSlider.value=-0.2; cutVal=-0.2; clipPlane.constant=-12;
+});
+// init clip to off
+clipPlane.constant=1000;
+
+// ── Auto-rotate ───────────────────────────────────────────────────────────────
+let spinning=false;
+document.getElementById('spin').addEventListener('click',function(){
+  spinning=!spinning;
+  this.classList.toggle('active',spinning);
+});
+
+// ── Resize ────────────────────────────────────────────────────────────────────
+const stage=document.getElementById('stage');
+function resize(){
+  const w=stage.clientWidth, h=stage.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  camera.updateProjectionMatrix();
+  renderer.render(scene,camera);
+}
+new ResizeObserver(resize).observe(stage);
+resize();
+
+// ── Render loop ───────────────────────────────────────────────────────────────
+let last=0;
+function animate(ts){
+  requestAnimationFrame(animate);
+  const dt=(ts-last)/1000; last=ts;
+  if(spinning) {theta+=dt*18; updateCam();}
+  updateParticles(dt);
+  // set bg from CSS var
+  const c=groundColor();
+  renderer.setClearColor(c,1);
+  renderer.render(scene,camera);
+}
+requestAnimationFrame(animate);
+
+document.getElementById('msg').style.display='none';
+</script>
+
+</body></html>
