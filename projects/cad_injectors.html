@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOX/Methane Engine and Injector Design | Teagan Lee</title>
+  <meta name="description" content="Parametric CAD for LOX/methane and N2O/ethanol rocket engine injectors: impinging pentad and pintle designs.">
+  <link rel="stylesheet" href="../portfolio.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">Teagan Lee</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../index.html#current" aria-current="page">Current projects</a>
+        <a href="../index.html#past">Past projects</a>
+        <a href="../index.html#work">Work</a>
+        <a href="../index.html#skills">Skills</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <a class="back-link" href="../index.html#current">&larr; Current projects</a>
+        <div class="section-head"><span class="zone" aria-hidden="true">P-03</span><h2>LOX/Methane Engine and Injector Design</h2></div>
+
+        <div class="prose">
+          <p>Two injector concepts for a small liquid rocket engine, modeled in CAD and driven by dimensioning code so a change in design point regenerates the geometry instead of being redrawn by hand. The CAD is supported by MATLAB and Python tools for nozzle and injector sizing, regenerative and film cooling, and hot-fire data analysis.</p>
+        </div>
+
+        <aside class="spec spec-inline" aria-label="Summary">
+          <div class="spec-title">PROJECT SHEET</div>
+          <dl>
+            <div class="spec-row"><dt>Propellants</dt><dd>LOX / methane, N2O / ethanol</dd></div>
+            <div class="spec-row"><dt>Design point</dt><dd>1500 lbf, 300 psi, O/F 3.6 (LOX/methane)</dd></div>
+            <div class="spec-row"><dt>Concepts</dt><dd>Impinging pentad, pintle</dd></div>
+            <div class="spec-row"><dt>Tools</dt><dd>SolidWorks, CadQuery, Python</dd></div>
+            <div class="spec-row"><dt>Outputs</dt><dd>STEP, STL, parametric scripts</dd></div>
+          </dl>
+        </aside>
+
+        <h3>Impinging pentad injector</h3>
+        <div class="prose">
+          <p>A pentad faceplate for the LOX/methane engine, dimensioned in code and tied into SolidWorks through equations. A separate N2O/ethanol study covers the plenum and manifold geometry.</p>
+        </div>
+        <figure class="fig fig-viewer">
+          <div class="viewer-frame">
+            <iframe src="../models/pentad_injector_viewer.html" title="Interactive 3D model of the LOX/methane pentad injector" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <figcaption><strong>Interactive model</strong> Faceplate, oxidizer plate, fuel dome, and regen chamber. Drag to orbit, scroll to zoom, shift-drag to pan. Use Explode to separate the parts and Cut to slice through them.</figcaption>
+        </figure>
+
+        <h3>Pintle injector alternative</h3>
+        <div class="prose">
+          <p>A pintle design built as an alternative to the pentad at the same operating point. The model is a parametric CadQuery script, so the geometry exports straight to STEP and STL.</p>
+        </div>
+        <figure class="fig fig-viewer">
+          <div class="viewer-frame">
+            <iframe src="../models/pintle_injector_viewer.html" title="Interactive 3D model of the LOX/methane pintle injector" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <figcaption><strong>Interactive model</strong> Face plate, fuel ring, back plate, LOX post, copper tip, and igniter tube. Drag to orbit, scroll to zoom, shift-drag to pan. Use Explode to separate the parts and Cut to see the flow paths. The regen chamber can be switched on in the part list.</figcaption>
+        </figure>
+
+        <ul class="tags">
+          <li class="tag">SolidWorks</li><li class="tag">CadQuery</li><li class="tag">Python</li><li class="tag">Propulsion</li><li class="tag">Parametric design</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="title-block">
+        <div><small>Drawn by</small><span>Teagan Lee</span></div>
+        <div><small>Sheet</small><span>P-03</span></div>
+        <div><small>Revision</small><span>A</span></div>
+        <div><small>Year</small><span>2026</span></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
